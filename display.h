@@ -1,6 +1,6 @@
 #pragma once          // Защита от повторного подключения файла
-#include <TFT_eSPI.h> // Подключаем нужные библиотеки
+#include <TFT_eSPI.h>
 
-// Объявляем функции (без их содержимого)
+// функции дисплея
 void initDisplay();
 void drawSpeedometer(int currentSpeed);

@@ -6,13 +6,15 @@ TFT_eSprite spr = TFT_eSprite(&tft);
 
 
 // Параметры спидометра
-#define CENTER_X 115
-#define CENTER_Y 120
+#define CENTER_X 105
+#define CENTER_Y 105
 #define RADIUS_OUT 100
 #define RADIUS_IN 82
 #define START_ANGLE 45  // Начало дуги (левый нижний угол)
 #define END_ANGLE 315   // Максимум дуги (правый нижний угол)
 #define MAX_SPEED 50    // Максимальная скорость (км/ч)
+#define speedSPR_x 10   // положение спрайта по оси x
+#define speedSPR_y 25   // положение спрайта по оси y
 
 void initDisplay() {
   tft.init();
@@ -22,7 +24,7 @@ void initDisplay() {
 
   tft.setSwapBytes(true);
   
-  spr.createSprite(240, 240);
+  spr.createSprite(210, 185);
 }
 
 
@@ -42,7 +44,7 @@ void drawSpeedometer(int currentSpeed) {
 
   // 3. Рисуем активную дугу (если скорость > 0)
   if (currentSpeed > 0) {
-    spr.drawSmoothArc(CENTER_X, CENTER_Y, RADIUS_OUT, RADIUS_IN, START_ANGLE, currentAngle, arcColor, TFT_DARKGREY, false);
+    spr.drawSmoothArc(CENTER_X , CENTER_Y , RADIUS_OUT, RADIUS_IN, START_ANGLE, currentAngle, arcColor, TFT_DARKGREY, false);
   }
 
   // 4. Выводим цифры скорости по центру
@@ -52,5 +54,5 @@ void drawSpeedometer(int currentSpeed) {
   spr.drawString("km/h", CENTER_X, CENTER_Y + 35, 2);
 
   // 5. Выводим готовый кадр на дисплей
-  spr.pushSprite(0, 0);
+  spr.pushSprite(speedSPR_x, speedSPR_y);
 }
