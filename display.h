@@ -3,4 +3,6 @@
 
 // функции дисплея
 void initDisplay();
+void updateScreen();
+void drawHomePage();
 void drawSpeedometer(int currentSpeed);

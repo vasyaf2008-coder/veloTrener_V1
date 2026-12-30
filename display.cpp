@@ -16,6 +16,11 @@ TFT_eSprite spr = TFT_eSprite(&tft);
 #define speedSPR_x 10   // положение спрайта по оси x
 #define speedSPR_y 25   // положение спрайта по оси y
 
+// переменные состояния интерфейса
+int page = 0;
+
+
+//==== инициируем дисплей ====
 void initDisplay() {
   tft.init();
   tft.setRotation(1);
@@ -27,7 +32,21 @@ void initDisplay() {
   spr.createSprite(210, 185);
 }
 
+//==== обновляем экран ====
+void updateScreen() {
+  switch(page) {
+    case 0:
+    drawHomePage()
+  }
+  
+}
 
+//==== рисуем домашнюю страницу ====
+void drawHomePage() {
+
+}
+
+//==== рисуем спидометр ====
 void drawSpeedometer(int currentSpeed) {
   spr.fillSprite(TFT_BLACK); // Очищаем спрайт
 
