@@ -1,10 +1,12 @@
 #include "display.h"
+#include "config.h"
 
 
-#define MAX_SPEED 50    // Максимальная скорость (км/ч)
+//#define MAX_SPEED 50    // Максимальная скорость (км/ч)
 
-
-
+//==== глобальные переменные ====
+int currentSpeed = 0;
+int page = 0;
 
 void setup() {
   
@@ -17,12 +19,14 @@ void setup() {
 //####################################################################################################################################################################################
 void loop() {
   // Имитация изменения скорости от 0 до 60 и обратно
-  for (int speed = 0; speed <= MAX_SPEED; speed++) {
-    drawSpeedometer(speed);
+  for (currentSpeed = 0; currentSpeed <= MAX_SPEED; currentSpeed++) {
+    //drawSpeedometer(speed);
+    updateScreen();
     delay(30);
   }
-  for (int speed = MAX_SPEED; speed >= 0; speed--) {
-    drawSpeedometer(speed);
+  for (currentSpeed  = MAX_SPEED; currentSpeed  >= 0; currentSpeed--) {
+    //drawSpeedometer(speed);
+    updateScreen();
     delay(30);
   }
 }

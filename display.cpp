@@ -1,4 +1,5 @@
 #include "display.h"
+#include "config.h"
 
 // Объекты дисплея 
 TFT_eSPI tft = TFT_eSPI();
@@ -12,12 +13,12 @@ TFT_eSprite spr = TFT_eSprite(&tft);
 #define RADIUS_IN 82
 #define START_ANGLE 45  // Начало дуги (левый нижний угол)
 #define END_ANGLE 315   // Максимум дуги (правый нижний угол)
-#define MAX_SPEED 50    // Максимальная скорость (км/ч)
+// #define MAX_SPEED 50    // Максимальная скорость (км/ч)
 #define speedSPR_x 10   // положение спрайта по оси x
 #define speedSPR_y 25   // положение спрайта по оси y
 
 // переменные состояния интерфейса
-int page = 0;
+//int page = 0;
 
 
 //==== инициируем дисплей ====
@@ -36,13 +37,15 @@ void initDisplay() {
 void updateScreen() {
   switch(page) {
     case 0:
-    drawHomePage()
+    drawHomePage();
+    break;
   }
   
 }
 
 //==== рисуем домашнюю страницу ====
 void drawHomePage() {
+  drawSpeedometer(currentSpeed);
 
 }
 
